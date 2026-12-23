@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>APC66 — Contrôle véhicule</title>
+  <style>
+    :root{
+      --pc-blue:#0f4a92;
+      --pc-blue-dark:#0c3568;
+      --pc-blue-soft:#eaf2fb;
+      --pc-orange:#f39200;
+      --pc-orange-soft:#fff1df;
+      --ink:#16324f;
+      --muted:#5d7289;
+      --border:#d8e2ec;
+      --bg:#eef3f8;
+      --white:#ffffff;
+      --danger:#b42318;
+      --danger-bg:#feeceb;
+      --success:#0f7a47;
+      --success-bg:#e9f8f0;
+      --shadow:0 18px 45px rgba(15,74,146,.10);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(243,146,0,.10), transparent 22%),
+        linear-gradient(180deg, #f4f7fb 0%, #eef3f8 100%);
+    }
+
+    .shell{
+      min-height:100vh;
+      padding:20px 14px 32px;
+    }
+
+    .topbar{
+      max-width:860px;
+      margin:0 auto 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      color:var(--white);
+      background:linear-gradient(135deg,var(--pc-blue-dark),var(--pc-blue));
+      border-radius:22px;
+      padding:16px 18px;
+      box-shadow:var(--shadow);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+
+    .brand-badge{
+      width:58px;
+      height:58px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:var(--white);
+      flex:0 0 auto;
+      box-shadow:inset 0 0 0 3px rgba(243,146,0,.22);
+    }
+
+    .brand-badge svg{width:40px;height:40px;display:block}
+    .brand-copy{min-width:0}
+    .eyebrow{
+      margin:0 0 2px;
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      opacity:.85;
+    }
+    .brand h1{
+      margin:0;
+      font-size:24px;
+      line-height:1.1;
+      font-weight:800;
+      letter-spacing:-.02em;
+    }
+    .brand p{
+      margin:4px 0 0;
+      font-size:13px;
+      opacity:.92;
+    }
+
+    .top-tag{
+      align-self:flex-start;
+      white-space:nowrap;
+      background:rgba(255,255,255,.14);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:999px;
+      padding:8px 12px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .panel{
+      max-width:860px;
+      margin:0 auto;
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(8px);
+      border:1px solid rgba(255,255,255,.8);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .intro{
+      padding:22px 22px 10px;
+      border-bottom:1px solid var(--border);
+    }
+
+    .intro-title{
+      margin:0 0 8px;
+      font-size:18px;
+      font-weight:800;
+      color:var(--pc-blue-dark);
+    }
+
+    .intro p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    .content{padding:22px}
+
+    .status{
+      border-radius:16px;
+      padding:14px 16px;
+      margin-bottom:18px;
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--ink);
+      white-space:pre-wrap;
+      font-weight:600;
+    }
+    .status.error{background:var(--danger-bg);border-color:#f4b2ad;color:var(--danger)}
+    .status.success{background:var(--success-bg);border-color:#95ddba;color:var(--success)}
+
+    .vehicle-card{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+      padding:18px;
+      margin-bottom:18px;
+      background:linear-gradient(180deg,#fff, #f8fbff);
+      border:1px solid var(--border);
+      border-radius:18px;
+    }
+
+    .vehicle-icon{
+      width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
+      background:var(--pc-orange-soft);color:var(--pc-orange);flex:0 0 auto;font-size:24px;
+      border:1px solid #ffd29b;
+    }
+
+    .vehicle-meta h2{margin:0;font-size:22px;line-height:1.2;color:var(--pc-blue-dark)}
+    .vehicle-meta p{margin:6px 0 0;color:var(--muted)}
+
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+      margin-bottom:20px;
+    }
+
+    .action-btn{
+      appearance:none;border:0;cursor:pointer;text-align:left;
+      border-radius:18px;padding:16px;background:#fff;
+      border:1px solid var(--border);color:var(--ink);
+      box-shadow:0 8px 18px rgba(12,53,104,.06);
+      transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .action-btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(12,53,104,.10);border-color:#bdd0e4}
+    .action-btn.primary{background:linear-gradient(135deg,var(--pc-blue-dark),var(--pc-blue));color:#fff;border-color:transparent}
+    .action-btn.warning{background:linear-gradient(135deg,#f6a62e,#f39200);color:#fff;border-color:transparent}
+    .action-kicker{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.82;margin-bottom:6px}
+    .action-title{display:block;font-size:18px;font-weight:800;line-height:1.15;margin-bottom:6px}
+    .action-text{display:block;font-size:13px;line-height:1.35;opacity:.88}
+
+    .editor{
+      border:1px solid var(--border);
+      border-radius:20px;
+      background:#fff;
+      overflow:hidden;
+    }
+
+    .editor-head{
+      padding:18px 20px;
+      background:linear-gradient(180deg,#f8fbff,#f1f6fc);
+      border-bottom:1px solid var(--border);
+    }
+    .editor-head h3{margin:0;font-size:20px;color:var(--pc-blue-dark)}
+    .editor-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    form{padding:20px}
+    .section{margin-bottom:18px}
+    .section-title{
+      display:flex;align-items:center;gap:10px;
+      font-size:15px;font-weight:800;color:var(--pc-blue-dark);margin:0 0 12px;
+      text-transform:uppercase;letter-spacing:.03em;
+    }
+    .section-title::before{
+      content:"";width:8px;height:22px;border-radius:999px;background:var(--pc-orange);display:block;
+    }
+
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .grid-1{display:grid;grid-template-columns:1fr;gap:14px}
+
+    label{display:block;font-weight:700;color:var(--ink)}
+    .field-help{display:block;margin-top:4px;font-size:12px;color:var(--muted);font-weight:500}
+    input,select,textarea{
+      width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;
+      border:1px solid #cdd9e5;background:#fff;font:inherit;color:var(--ink);
+      outline:none;transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    input:focus,select:focus,textarea:focus{
+      border-color:#7ba6d3;
+      box-shadow:0 0 0 4px rgba(15,74,146,.10);
+    }
+    textarea{min-height:110px;resize:vertical}
+    input:disabled,select:disabled,textarea:disabled{background:#f5f7fa;color:#8a98a8}
+
+    .fieldset{
+      margin:0;padding:16px;border:1px solid var(--border);border-radius:16px;background:#fbfdff;
+    }
+    .fieldset legend{
+      padding:0 8px;
+      font-weight:800;
+      color:var(--pc-blue-dark);
+    }
+
+    .hint-box{
+      padding:12px 14px;border-radius:14px;background:var(--pc-orange-soft);border:1px solid #ffd39c;color:#965800;font-size:14px;
+    }
+
+    .actions{
+      display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);
+    }
+
+    .btn{
+      appearance:none;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;
+      transition:transform .15s ease, opacity .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .btn-primary{background:linear-gradient(135deg,var(--pc-blue-dark),var(--pc-blue));color:#fff;box-shadow:0 10px 20px rgba(15,74,146,.20)}
+    .btn-secondary{background:#edf3f9;color:var(--ink);border:1px solid var(--border)}
+
+    .footer-note{margin-top:18px;color:var(--muted);font-size:13px}
+
+    @media (max-width:760px){
+      .topbar{padding:14px;flex-direction:column;align-items:flex-start}
+      .top-tag{align-self:stretch;text-align:center}
+      .brand h1{font-size:22px}
+      .panel{border-radius:20px}
+      .content,.intro,form,.editor-head{padding:16px}
+      .vehicle-card{padding:14px}
+      .menu-grid,.grid{grid-template-columns:1fr}
+      .action-title{font-size:17px}
+      .vehicle-meta h2{font-size:20px}
+      .actions{flex-direction:column}
+      .actions .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img" focusable="false">
+            <circle cx="32" cy="32" r="31" fill="#f39200"/>
+            <path d="M32 9 L53 49 H11 Z" fill="#fff"/>
+            <path d="M32 18 L45 43 H19 Z" fill="#0f4a92"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">Protection Civile 66</p>
+          <h1>APC66 — Contrôle véhicule</h1>
+          <p>Départ, retour de poste et déclaration d'anomalie par QR code</p>
+        </div>
+      </div>
+      <div class="top-tag">Accès public sécurisé</div>
+    </header>
+
+    <main class="panel">
+      <section class="intro">
+        <h2 class="intro-title">Interface de contrôle terrain</h2>
+        <p>Utilisez cette page pour enregistrer un départ, un retour ou signaler une anomalie sur un véhicule. Les informations sont enregistrées automatiquement dans APC66.</p>
+      </section>
+
+      <section class="content">
+        <div id="status" class="status" role="status">Chargement du véhicule…</div>
+
+        <section id="app" hidden>
+          <div class="vehicle-card">
+            <div class="vehicle-icon" aria-hidden="true">🚑</div>
+            <div class="vehicle-meta">
+              <h2 id="vehicle"></h2>
+              <p>Choisissez l'action à réaliser ci-dessous. Les formulaires sont adaptés au type de contrôle sélectionné.</p>
+            </div>
+          </div>
+
+          <div id="menu" class="menu-grid">
+            <button id="depart" class="action-btn primary" type="button">
+              <span class="action-kicker">Étape 1</span>
+              <span class="action-title">Avant départ</span>
+              <span class="action-text">Contrôle du véhicule avant le départ en DPS.</span>
+            </button>
+            <button id="retour" class="action-btn" type="button">
+              <span class="action-kicker">Étape 2</span>
+              <span class="action-title">Retour de poste</span>
+              <span class="action-text">Clôture du poste avec kilométrage et carburant.</span>
+            </button>
+            <button id="anomaly" class="action-btn warning" type="button">
+              <span class="action-kicker">Signalement</span>
+              <span class="action-title">Déclarer une anomalie</span>
+              <span class="action-text">Créer un signalement sans attendre un départ ou un retour.</span>
+            </button>
+          </div>
+
+          <section id="editor" class="editor" hidden>
+            <div class="editor-head">
+              <h3 id="heading"></h3>
+              <p>Complétez soigneusement les informations ci-dessous puis validez l'enregistrement.</p>
+            </div>
+
+            <form id="form">
+              <div id="postpick" class="section" hidden>
+                <h4 class="section-title">Poste à clôturer</h4>
+                <div class="grid-1">
+                  <label>
+                    Poste ouvert *
+                    <select id="post_id" name="post_id"></select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="section">
+                <h4 class="section-title">Informations principales</h4>
+                <div class="grid">
+                  <label>
+                    Nom du conducteur *
+                    <input name="driver" maxlength="160" required>
+                  </label>
+                  <div id="postFields" class="grid" style="grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;">
+                    <label>
+                      Nom du DPS *
+                      <input name="dps" maxlength="160" required>
+                    </label>
+                    <label>
+                      Kilométrage *
+                      <input name="km" type="number" min="0" max="9999999" step="1" required>
+                    </label>
+                    <label>
+                      Niveau de carburant *
+                      <select name="fuel" required>
+                        <option value="">Choisir…</option>
+                        <option value="plein">Plein</option>
+                        <option value="3/4">3/4</option>
+                        <option value="1/2">1/2</option>
+                        <option value="1/4">1/4</option>
+                        <option value="reserve">Réserve</option>
+                      </select>
+                    </label>
+
+                    <div id="before" style="grid-column:1 / -1;">
+                      <fieldset class="fieldset">
+                        <legend>Vérifications visuelles</legend>
+                        <div id="checks" class="grid"></div>
+                      </fieldset>
+                    </div>
+
+                    <div id="after" style="grid-column:1 / -1;" hidden>
+                      <div class="grid">
+                        <label>
+                          Date et heure d’arrivée *
+                          <input id="arrival" name="arrival" type="datetime-local" step="60" required disabled>
+                          <span class="field-help">Préremplie avec l'heure actuelle, modifiable si besoin.</span>
+                        </label>
+                        <label>
+                          Plein effectué ? *
+                          <select name="refueled">
+                            <option value="false">Non</option>
+                            <option value="true">Oui</option>
+                          </select>
+                        </label>
+                        <label>
+                          Problème mécanique rencontré ? *
+                          <select name="mechanical_problem">
+                            <option value="false">Non</option>
+                            <option value="true">Oui</option>
+                          </select>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section">
+                <h4 class="section-title">Anomalie</h4>
+                <div class="grid-1">
+                  <label>
+                    Anomalie constatée ?
+                    <select id="hasAnomaly">
+                      <option value="non">Non</option>
+                      <option value="oui">Oui</option>
+                    </select>
+                  </label>
+                </div>
+                <div id="anomalyFields" class="grid" hidden style="margin-top:14px;">
+                  <label>
+                    Type *
+                    <select name="category">
+                      <option>Mécanique</option>
+                      <option>Carrosserie</option>
+                      <option>Pneumatiques</option>
+                      <option>Éclairage / signalisation</option>
+                      <option>Équipement</option>
+                      <option>Propreté / désinfection</option>
+                      <option>Autre</option>
+                    </select>
+                  </label>
+                  <label>
+                    Gravité *
+                    <select name="severity">
+                      <option>Mineure</option>
+                      <option>Majeure</option>
+                      <option>Critique</option>
+                    </select>
+                  </label>
+                  <label style="grid-column:1 / -1;">
+                    Description *
+                    <textarea name="description" maxlength="3000"></textarea>
+                  </label>
+                </div>
+                <div class="hint-box" style="margin-top:12px;">En cas de danger immédiat ou de défaut critique, ne pas utiliser le véhicule et prévenir un responsable.</div>
+              </div>
+
+              <div class="section">
+                <h4 class="section-title">Compléments</h4>
+                <div class="grid-1">
+                  <label>
+                    Notes / observations (facultatif)
+                    <textarea name="notes" maxlength="3000" rows="4"></textarea>
+                  </label>
+                  <label>
+                    Photos (facultatives, 5 maximum, 5 Mo chacune)
+                    <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+                    <span class="field-help">Formats autorisés : JPEG, PNG et WebP.</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button id="submit" class="btn btn-primary" type="submit">Enregistrer</button>
+                <button id="cancel" class="btn btn-secondary" type="button">Annuler</button>
+              </div>
+
+              <p class="footer-note">Les données sont envoyées directement dans APC66 pour le suivi du parc automobile.</p>
+            </form>
+          </section>
+        </section>
+      </section>
+    </main>
+  </div>
+
+<script>
+(()=>{'use strict';const EDGE='https://deevoohyuvgwixniieje.supabase.co/functions/v1/apc66-vehicule-public';const token=new URL(location.href).searchParams.get('token')||location.hash.match(/^#vehicule-controle=([0-9a-f-]{36})$/i)?.[1];const $=id=>document.getElementById(id);let posts=[],phase='depart';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const status=(msg,cls='')=>{$('status').className='status'+(cls?' '+cls:'');$('status').textContent=msg};async function load(){if(!token){status('QR code invalide ou incomplet.','error');return}try{const r=await fetch(EDGE+'?token='+encodeURIComponent(token));const j=await r.json();if(!r.ok)throw Error(j.error||'Erreur de lecture');posts=j.open_posts||[];$('vehicle').textContent=(j.vehicle?.name||'Véhicule')+(j.vehicle?.plate?' — '+j.vehicle.plate:'');$('app').hidden=false;status('Véhicule chargé. Choisissez l’action à effectuer.');}catch(e){status(e.message,'error')}}const labels=[['tires','Pneus'],['body','Carrosserie'],['siren','Deux-tons'],['beacons','Gyrophares'],['lights','Feux'],['indicators','Clignotants']];$('checks').innerHTML=labels.map(([k,t])=>`<label>${t} *<select name="${k}"><option value="ok">Conforme</option><option value="probleme">Problème constaté</option></select></label>`).join('');function toggleAnomaly(){const yes=$('hasAnomaly').value==='oui';$('anomalyFields').hidden=!yes;for(const el of $('anomalyFields').querySelectorAll('select,textarea')){el.disabled=!yes;el.required=yes}}$('hasAnomaly').onchange=toggleAnomaly;function start(p){phase=p;$('form').reset();$('postFields').hidden=p==='anomalie';for(const el of $('postFields').querySelectorAll('input,select'))el.disabled=p==='anomalie';$('hasAnomaly').disabled=p==='anomalie';$('hasAnomaly').value=p==='anomalie'?'oui':'non';toggleAnomaly();$('heading').textContent=p==='depart'?'Contrôle avant départ':p==='retour'?'Enregistrer le retour de poste':'Déclarer une anomalie';$('before').hidden=p!=='depart';$('after').hidden=p!=='retour';$('postpick').hidden=p!=='retour';for(const el of $('before').querySelectorAll('select'))el.disabled=p!=='depart';for(const el of $('after').querySelectorAll('select'))el.disabled=p!=='retour';$('arrival').disabled=p!=='retour';if(p==='retour'){const now=new Date();const local=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);$('arrival').value=local;if(!posts.length){status('Aucun poste ouvert pour ce véhicule.','error');return}$('post_id').innerHTML=posts.map(x=>`<option value="${esc(x.id)}">${esc(x.departure_dps)} — ${esc(x.departure_driver)} — ${new Date(x.departure_at).toLocaleString('fr-FR')} — ${Number(x.departure_km).toLocaleString('fr-FR')} km</option>`).join('');$('post_id').disabled=false}else $('post_id').disabled=true;$('menu').hidden=true;$('editor').hidden=false;status('Formulaire prêt. Renseignez les champs puis validez.')}function cancel(){$('menu').hidden=false;$('editor').hidden=true;status('Action annulée. Vous pouvez sélectionner un autre formulaire.')}$('depart').onclick=()=>start('depart');$('retour').onclick=()=>start('retour');$('cancel').onclick=cancel;$('anomaly').onclick=()=>start('anomalie');$('form').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;const fd=new FormData(form);const photos=Array.from(form.elements.photos.files||[]);if(photos.length>5||photos.some(f=>f.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(f.type))){status('Maximum 5 photos JPEG/PNG/WebP de 5 Mo chacune.','error');return}const payload={token,action:phase,driver:fd.get('driver'),dps:fd.get('dps'),km:fd.get('km'),fuel:fd.get('fuel'),notes:fd.get('notes')};if($('hasAnomaly').value==='oui')payload.anomaly={category:fd.get('category'),severity:fd.get('severity'),description:fd.get('description')};if(phase==='depart'){for(const [k] of labels)payload[k]=fd.get(k)}else if(phase==='retour'){const arrival=new Date(fd.get('arrival'));if(!Number.isFinite(arrival.getTime())){status('Date et heure d’arrivée invalides.','error');return}payload.return_at=arrival.toISOString();payload.post_id=fd.get('post_id');payload.refueled=fd.get('refueled')==='true';payload.mechanical_problem=fd.get('mechanical_problem')==='true'}const body=new FormData();body.append('payload',JSON.stringify(payload));for(const f of photos)body.append('photos',f);$('submit').disabled=true;status('Enregistrement en cours…');try{const r=await fetch(EDGE,{method:'POST',body});const j=await r.json();if(!r.ok)throw Error(j.error||'Échec de l’enregistrement');cancel();await load();status('Enregistrement réussi. '+(j.photos_saved||0)+' photo(s) enregistrée(s).'+(j.warnings?.length?' '+j.warnings.join(' '):''),'success')}catch(err){status(err.message,'error')}finally{$('submit').disabled=false}};load()})();
+</script>
+</body>
+</html>
