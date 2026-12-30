@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3b71">
+<title>APC66 · Déclaration après contrôle papier</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#163858;background:#eef3f8;color-scheme:light}*{box-sizing:border-box}body{margin:0}header{background:#0d3b70;color:white;border-bottom:5px solid #ee8b12}header .inside{max-width:760px;margin:auto;padding:17px 18px;display:flex;align-items:center;gap:14px}header img{width:53px;height:53px;background:white;border-radius:12px;padding:5px;object-fit:contain}header h1{font-size:21px;margin:3px 0 0;letter-spacing:-.3px}header small{font-size:11px;letter-spacing:1px;color:#d9e8f7;text-transform:uppercase;font-weight:bold}main{max-width:760px;margin:20px auto 40px;padding:0 12px}.card{background:white;border:1px solid #d5e0eb;border-radius:15px;margin-bottom:14px;padding:20px;box-shadow:0 4px 16px #0e34550c}.eyebrow{font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#b56b11}h2{font-size:23px;margin:6px 0 6px}h3{font-size:16px;margin:0 0 12px}.muted{color:#60748a;line-height:1.5;font-size:13px;margin:5px 0}.notice{background:#f0f7ff;border-left:4px solid #1d5e9f;border-radius:8px;padding:12px;font-size:13px;line-height:1.5}.alert{background:#fff4ea;border-left:4px solid #ee8b12;border-radius:8px;padding:12px;font-size:13px;line-height:1.5}.danger{background:#fff0ee;border-left:4px solid #c33a2b;border-radius:8px;padding:12px;font-size:13px;line-height:1.5}label{display:block;color:#26435e;font-weight:bold;font-size:13px;margin:15px 0 6px}input,select,textarea{width:100%;font:inherit;font-size:16px;color:#1c3e60;background:#fff;border:1px solid #b5c7d7;border-radius:10px;padding:12px;min-height:48px}textarea{resize:vertical;min-height:90px}input:focus,select:focus,textarea:focus{outline:2px solid #1765aa;outline-offset:1px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label{margin:12px 0 0}.fields label input,.fields label select{margin-top:7px}.choice{width:100%;text-align:left;background:#fff;border:2px solid #d5e2ef;border-radius:12px;min-height:67px;padding:15px;color:#183b5b;font-weight:bold;font-size:16px;cursor:pointer;margin:8px 0}.choice[aria-pressed=true]{border-color:#155e9b;background:#e8f4ff}.choice .sub{display:block;color:#617990;font-weight:normal;font-size:12px;margin:5px 0 0}.choice.good[aria-pressed=true]{background:#e8f8ef;border-color:#20744d}.choice.bad[aria-pressed=true]{background:#fff1ec;border-color:#c45c2b}button.primary{padding:16px;background:#124f88;color:white;border:none;border-radius:11px;font-size:17px;font-weight:bold;width:100%;cursor:pointer;min-height:54px}button.primary:disabled{opacity:.55;cursor:not-allowed}button.secondary{padding:11px;border:1px solid #b5c7d7;border-radius:9px;background:#f7fafc;color:#154470;font-size:14px;font-weight:bold;cursor:pointer}button.delete{padding:9px 11px;background:#fff1f1;color:#9b2828;border:1px solid #e8c8c8;border-radius:9px;font-weight:bold;cursor:pointer}.issue{border:1px solid #cfdeeb;border-radius:13px;padding:13px;margin:11px 0;background:#f9fbfe}.issue strong{font-size:13px;color:#1b426b}.issue .row{display:grid;grid-template-columns:2fr 1fr;gap:10px}.issue .row label{margin:10px 0 0}.issue .remove{display:flex;justify-content:space-between;align-items:center;gap:10px}.checkboxline{display:flex;align-items:start;gap:10px;font-size:14px;line-height:1.45;margin:12px 0;color:#163858}.checkboxline input{width:20px;height:20px;min-height:auto;flex:none;margin:0}.hide{display:none!important}.summary{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:#506983}.summary b{color:#103b64}.loading{padding:38px;text-align:center;color:#536981}.footer{text-align:center;color:#60758b;font-size:11px;margin:20px 0 30px}.required{color:#bd4a28}#status{margin-top:14px}fieldset{border:0;margin:0;padding:0}legend{font-weight:bold;font-size:16px;padding:0 0 6px}.step{margin-bottom:14px}.success{border:1px solid #a8dbb9;background:#f0fbf4;border-radius:12px;padding:22px;text-align:center;color:#145333}#detailsToggle{margin:4px 0 12px}.small{font-size:11px;color:#697e91}@media(max-width:570px){header h1{font-size:17px}.card{padding:16px}.fields,.issue .row{grid-template-columns:1fr}.choice{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="inside"><img src="./icon-192.png" alt="Logo Protection Civile"/><div><small>Protection Civile · Pyrénées-Orientales</small><h1>Déclaration après contrôle papier</h1></div></div></header>
+<main><div class="card" id="loading"><div class="loading">Identification du matériel en cours…</div></div>
+<div id="app" class="hide">
+ <section class="card"><span class="eyebrow">Contrôle terrain simplifié</span><h2 id="unitName"></h2><p class="muted" id="unitMeta"></p><div class="notice"><strong>1.</strong> Complétez d'abord la fiche papier. <strong>2.</strong> Déclarez ici le résultat. <strong>3.</strong> Remettez la fiche papier au responsable matériel.</div></section>
+ <form id="form" novalidate>
+ <section class="card"><h3>Informations du contrôle</h3><div class="fields"><label>Nom et prénom du secouriste <span class="required">*</span><input name="rescuer" maxlength="160" minlength="2" autocomplete="name" required placeholder="Ex. : Jean Dupont"></label><label>Nom du DPS <span class="required">*</span><input name="dps" minlength="2" maxlength="160" required placeholder="Ex. : Dispositif du 30/12"></label></div><label>Moment du contrôle <span class="required">*</span><select name="phase" required><option value="avant">Avant DPS</option><option value="apres">Après DPS</option></select></label></section>
+ <section class="card"><fieldset><legend>Tous les matériels sont-ils présents et opérationnels ?</legend><p class="muted">Répondez d'après la fiche papier effectivement contrôlée. Les dates de péremption déjà enregistrées dans APC66 sont également vérifiées par le serveur et peuvent générer une alerte si elles sont obsolètes.</p><button type="button" class="choice good" id="allGood" aria-pressed="false">✓ Oui, tout est conforme<span class="sub">Aucun matériel manquant, défectueux ou périmé.</span></button><button type="button" class="choice bad" id="hasIssues" aria-pressed="false">! Non, une ou plusieurs anomalies<span class="sub">Indiquer les matériels concernés et leur remplacement éventuel.</span></button></fieldset><div id="issuePanel" class="hide"><div class="alert" style="margin:14px 0">Ajoutez chaque matériel qui présente un problème. Si le matériel a été remplacé, cochez-le : il sera mentionné dans les observations.</div><div id="issues"></div><button type="button" class="secondary" id="addIssue">+ Ajouter un matériel en anomalie</button></div></section>
+ <section class="card"><label>Observations complémentaires (facultatif)<textarea name="notes" maxlength="600" placeholder="Ex. : remplacement effectué sur place, problème signalé au responsable…"></textarea></label><label class="checkboxline"><input type="checkbox" id="paperDone" required><span>Je confirme avoir réalisé le contrôle physique sur la fiche papier et avoir indiqué le résultat fidèlement. <span class="required">*</span></span></label><div class="alert" style="margin:12px 0">En cas de défaut critique, ne pas utiliser le matériel concerné et avertir immédiatement le responsable. La déclaration ne remplace pas la remise en conformité.</div><button type="submit" class="primary" id="submit" disabled>Enregistrer le contrôle</button><div id="status" role="status" aria-live="polite"></div></section>
+ </form>
+</div><div class="footer">APC66 — Contrôles déclarés par QR code · Inventaire officiel inchangé · Aucun renseignement patient</div></main>
+<script>
+'use strict';
+const API='https://deevoohyuvgwixniieje.supabase.co/functions/v1/';
+const qs=new URLSearchParams(location.search),type=qs.get('type'),token=qs.get('token');
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const el=id=>document.getElementById(id);
+let items=[],detail=[],compliance=null,unit='';
+const validToken=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token||'');
+function fail(message){el('loading').innerHTML='<div class="danger"><strong>Ouverture impossible.</strong><p>'+escapeHTML(message)+'</p><p>Utilisez le QR code associé au bon VPSP ou au bon sac.</p></div>';}
+function state(){el('allGood').setAttribute('aria-pressed',String(compliance==='yes'));el('hasIssues').setAttribute('aria-pressed',String(compliance==='no'));el('issuePanel').classList.toggle('hide',compliance!=='no');validate();}
+function validate(){
+ const form=el('form');let ok=compliance!==null&&form.elements.rescuer.value.trim().length>=2&&form.elements.dps.value.trim().length>=2&&el('paperDone').checked;
+ if(compliance==='no'){ok=ok&&detail.length>0&&detail.every(x=>x.item_id&&x.issue&&Number.isSafeInteger(x.qty)&&x.qty>=0&&x.qty<=100000)}
+ el('submit').disabled=!ok;
+}
+function drawIssues(){
+ el('issues').innerHTML=detail.map((x,i)=>{
+ const o=items.find(a=>a.id===x.item_id),exp=Number(o?.expected_qty||0);
+ const options=items.map(it=>`<option value="${escapeHTML(it.id)}" ${it.id===x.item_id?'selected':''}>${escapeHTML(it.name)} (attendu : ${escapeHTML(it.expected_qty)})</option>`).join('');
+ return `<div class="issue" data-i="${i}"><div class="remove"><strong>Anomalie ${i+1}</strong><button type="button" class="delete" data-delete="${i}">Retirer</button></div><label>Matériel concerné <span class="required">*</span><select data-field="item" data-i="${i}"><option value="">Sélectionner un matériel…</option>${options}</select></label><div class="row"><label>Nature du problème <span class="required">*</span><select data-field="issue" data-i="${i}"><option value="">Sélectionner…</option><option value="manquant" ${x.issue==='manquant'?'selected':''}>Manquant</option><option value="deteriore" ${x.issue==='deteriore'?'selected':''}>Défectueux</option><option value="perime" ${x.issue==='perime'?'selected':''}>Périmé</option></select></label><label>Quantité présente <span class="required">*</span><input type="number" data-field="qty" data-i="${i}" inputmode="numeric" min="0" max="100000" value="${x.qty??0}"></label></div><label class="checkboxline"><input type="checkbox" data-field="replaced" data-i="${i}" ${x.replaced?'checked':''}><span>Matériel remplacé sur place, remis en conformité</span></label><p class="small">Attendu : ${exp} · Si remplacé, la quantité finale sera déclarée conforme. Le remplacement restera tracé dans les observations.</p></div>`;}).join('');
+ el('issues').querySelectorAll('[data-delete]').forEach(btn=>btn.onclick=()=>{detail.splice(Number(btn.dataset.delete),1);drawIssues();validate()});
+ el('issues').querySelectorAll('[data-field]').forEach(node=>node.addEventListener('change',()=>{let x=detail[Number(node.dataset.i)];switch(node.dataset.field){case'item': x.item_id=node.value;const it=items.find(t=>t.id===x.item_id);x.qty=it?Math.max(0,Number(it.expected_qty||0)-1):0;drawIssues();break;case'issue':x.issue=node.value;break;case'qty':x.qty=node.value===''?NaN:Number(node.value);break;case'replaced':x.replaced=node.checked;break}validate()}));
+}
+function buildPayload(){
+ const values=detail.map(x=>({...x,item:items.find(it=>it.id===x.item_id)}));
+ const byId=new Map(values.map(x=>[x.item_id,x]));
+ const results=items.map(it=>{
+   const issue=byId.get(it.id),exp=Number(it.expected_qty||0);
+   return {item_id:it.id,actual_qty:issue?(issue.replaced?exp:issue.qty):exp,state:issue?(issue.replaced?'conforme':issue.issue):'conforme'};
+ });
+ const tags={manquant:'manquant',deteriore:'défectueux',perime:'périmé'};
+ const issueNotes=values.map(x=>`${x.item.name} : ${tags[x.issue]} ; ${x.replaced?'remplacé et remis en conformité':'non remplacé'} ; quantité constatée : ${x.qty}`).join(' | ');
+ const note=el('form').elements.notes.value.trim();
+ const observations=[note,issueNotes].filter(Boolean).join(' | ').slice(0,950);
+ const base={token,type:el('form').elements.phase.value,dps_name:el('form').elements.dps.value.trim(),rescuer_name:el('form').elements.rescuer.value.trim(),observations,results};
+ return type==='vpsp'?{...base,action:'control'}:base;
+}
+async function save(ev){ev.preventDefault();validate();if(el('submit').disabled)return;
+ if(compliance==='no'&&detail.some((x,i)=>detail.some((y,j)=>j!==i&&x.item_id===y.item_id))){el('status').innerHTML='<div class="danger">Un même matériel ne peut pas figurer deux fois.</div>';return}
+ const remaining=detail.filter(x=>!x.replaced).length;
+ const confirmation=compliance==='yes'?'Confirmer que la fiche papier indique un contrôle conforme ?':`Enregistrer ${detail.length} anomalie(s), dont ${remaining} encore non résolue(s) ?`;
+ if(!confirm(confirmation+'\nLe stock officiel ne sera pas modifié.'))return;
+ const btn=el('submit');btn.disabled=true;btn.textContent='Enregistrement en cours…';el('status').textContent='';
+ try{
+  const url=API+(type==='vpsp'?'apc66-vpsp-public':'apc66-sac-public');
+  const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(buildPayload())});
+  const data=await res.json();if(!res.ok)throw Error(data.error||'Échec de l’enregistrement');
+  const count=Number(data.nonconforming_count||0);
+  el('form').classList.add('hide');el('status').innerHTML='<div class="success"><h2>✓ Contrôle enregistré</h2><p>Merci. Remettez votre fiche papier au responsable matériel.</p><p>Le stock officiel n’a pas été modifié.</p>'+(count?' <p><strong>'+count+' anomalie(s) enregistrée(s) : informer le responsable matériel.</strong></p>':'')+'</div>';
+  el('form').classList.remove('hide');el('form').innerHTML=el('status').outerHTML;el('form').scrollIntoView({behavior:'smooth'});
+ }catch(err){el('status').innerHTML='<div class="danger">Enregistrement impossible : '+escapeHTML(err.message)+'</div>';btn.disabled=false;btn.textContent='Enregistrer le contrôle'}
+}
+async function main(){
+ if(!['vpsp','sac'].includes(type)||!validToken){fail('Lien QR incomplet ou invalide.');return}
+ try{
+  const res=await fetch(API+(type==='vpsp'?'apc66-vpsp-public':'apc66-sac-public')+'?token='+encodeURIComponent(token),{cache:'no-store'});
+  const data=await res.json();if(!res.ok)throw Error(data.error||'Matériel introuvable.');
+  unit=type==='vpsp'?String(data.vehicle?.name||'VPSP'):String(data.bag?.name||'Sac de secours');
+  if(type==='vpsp'&&data.controls_enabled===false)throw Error('La fonction de contrôle VPSP doit être mise à jour dans Supabase.');
+  items=(Array.isArray(data.items)?data.items:[]).filter(it=>it.id);
+  if(items.length===0)throw Error('Aucun matériel disponible pour ce contrôle.');
+  el('unitName').textContent=unit;el('unitMeta').textContent=(type==='vpsp'?'Véhicule de premiers secours · ':'Sac de secours · ')+items.length+' matériels référencés';
+  el('loading').classList.add('hide');el('app').classList.remove('hide');
+  el('allGood').onclick=()=>{compliance='yes';detail=[];drawIssues();state()};el('hasIssues').onclick=()=>{compliance='no';state()};el('addIssue').onclick=()=>{detail.push({item_id:'',issue:'',qty:0,replaced:false});drawIssues();validate()};
+  el('form').addEventListener('input',validate);el('paperDone').addEventListener('change',validate);el('form').addEventListener('submit',save);
+ }catch(err){fail(err.message)}
+}
+main();
+</script></body></html>
