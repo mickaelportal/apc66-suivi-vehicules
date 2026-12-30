@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#103f74"/>
+<title>APC66 — Fiches de contrôle des sacs de secours</title>
+<style>
+:root{color-scheme:light;font-family:Arial,Helvetica,sans-serif;color:#153a61;background:#eef3f8}
+*{box-sizing:border-box}body{margin:0}.toolbar{max-width:1070px;margin:22px auto;padding:24px;background:#fff;border:1px solid #d5e0eb;border-radius:14px;box-shadow:0 6px 24px #0e34550e}.toolbar h1{font-size:25px;margin:0 0 7px}.toolbar p{font-size:14px;color:#577189;line-height:1.55}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;font-weight:800;color:#b76f19}.toolbar button{font:inherit;font-weight:bold;background:#164f88;color:white;border:1px solid #164f88;border-radius:8px;padding:12px 15px;cursor:pointer}.toolbar button.secondary{background:white;color:#174e83;border-color:#acc5dc}.toolbar button:disabled{opacity:.5;cursor:not-allowed}.toolbar .actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.notice{font-size:13px;border-left:4px solid #eb901b;padding:12px 14px;background:#fff8ee;border-radius:7px;line-height:1.55}.status{margin-top:12px;font-size:14px;white-space:pre-line}.status.error{color:#a12727}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0}.bag-card{border:1px solid #d4dfeb;background:#f8fbff;border-radius:10px;padding:13px;text-align:left;cursor:pointer;color:#153a61}.bag-card strong{display:block;font-size:16px}.bag-card span{display:block;font-size:12px;color:#5a7187;margin-top:6px}.bag-card.selected{border:2px solid #155491;background:#eaf4fe;padding:12px}.bag-card.missing{border-color:#e8bc89;background:#fff8ed}.toolspacer{display:none}
+#paperHost{max-width:1120px;margin:0 auto 30px}.paper-bag{background:white;margin:20px auto;padding:10mm;width:297mm;min-height:210mm;box-shadow:0 8px 26px #173a6421;color:#182f47;overflow:visible}.paper-bag.print-hidden{display:none}.print-header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:0 0 10px;border-bottom:3px solid #ea8f1b}.identity{display:flex;align-items:center;gap:12px}.identity img{width:53px;height:53px;object-fit:contain;flex:none}.org{font-size:11px;letter-spacing:.7px;font-weight:800;color:#1b588c;text-transform:uppercase}.identity h2{margin:4px 0 1px;color:#123e69;font-size:23px;line-height:1.1}.identity small{font-size:11px;color:#536d85}.tag{text-align:right;font-size:11px;color:#4d6780;line-height:1.55;flex:none}.tag b{color:#144775}.section-info{display:grid;grid-template-columns:1.15fr .65fr 1.15fr 1.15fr;gap:9px;margin:8px 0 6px}.info-cell{border:1px solid #c5d3e2;border-radius:4px;padding:4px 8px;min-height:32px}.info-cell span{display:block;color:#546a80;text-transform:uppercase;letter-spacing:.5px;font-weight:bold;font-size:8px}.info-cell strong{display:block;color:#153a61;font-size:12px;margin-top:3px;white-space:normal;overflow-wrap:anywhere}.kind{padding:7px 10px;background:#f1f5fa;border:1px solid #d7e1eb;font-size:10px;display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}.kind span{white-space:nowrap}.instructions{margin:8px 0 11px;color:#3e5872;font-size:10px;line-height:1.5}.instructions b{color:#124775}.inventory{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}.inventory thead th{padding:6px 3px;border:1px solid #b5c6d6;background:#e8eff7;color:#154572;text-transform:uppercase;font-size:8px;letter-spacing:.25px;text-align:center}.inventory tbody td{padding:2px 3px;border:1px solid #cbd6e1;vertical-align:middle;line-height:1.24;min-height:19px}.inventory tbody tr:nth-child(even):not(.group){background:#fbfdff}.inventory .group td{background:#e8eef5;font-weight:bold;padding:3px 7px;color:#144773;border-left:5px solid var(--group-color,#35658c);font-size:10px}.inventory td.center{text-align:center}.inventory td.num{font-size:9px;text-align:center;color:#476886}.inventory td.name{font-weight:600;overflow-wrap:break-word}.inventory .check{font-family:Arial,sans-serif;font-size:16px;font-weight:normal;color:#8292a3;display:block;line-height:1}.inventory .emptybox{display:inline-block;width:10px;height:10px;border:1.15px solid #6c8093;border-radius:1px}.inventory .no-data{padding:15px;text-align:center;color:#925028;background:#fff7ed}.remarks{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:12px;margin-top:12px}.remarks>div{border:1px solid #c9d6e3;min-height:54px;padding:7px}.remarks strong{display:block;font-size:9px;text-transform:uppercase;color:#20507a}.remarks p{font-size:10px;color:#60768d;margin:6px 0 0}.paper-foot{border-top:1px solid #d6e1ed;margin-top:12px;padding-top:7px;display:flex;justify-content:space-between;font-size:9px;color:#556e84;gap:12px}.paper-foot b{color:#164977}.paper-alert{padding:10px;color:#92411e;border:1px solid #e8b48e;background:#fff8f1;margin:15px 0;font-size:12px}
+@media (max-width:1150px){#paperHost{overflow-x:auto;padding:0 8px}.paper-bag{margin:8px 0;transform-origin:top left}}
+@page{size:A4 landscape;margin:9mm}
+@media print{html,body{background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0}.toolbar{display:none!important}#paperHost{max-width:none;overflow:visible;margin:0;padding:0}.paper-bag{box-shadow:none;width:auto;min-height:0;margin:0;padding:0;break-after:auto;page-break-after:auto;overflow:visible}body.printing-all .paper-bag:not(:last-child){break-after:page;page-break-after:always}.paper-bag.print-hidden{display:none!important}.inventory thead{display:table-header-group}.inventory tbody tr{break-inside:avoid;page-break-inside:avoid}.inventory tbody tr.group{break-after:avoid;page-break-after:avoid}.print-header,.section-info,.kind,.remarks,.paper-foot{break-inside:avoid;page-break-inside:avoid}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<section class="toolbar">
+ <div class="eyebrow">APC66 · Protection Civile des Pyrénées-Orientales</div>
+ <h1>Fiches papier — Inventaire des sacs</h1>
+ <p>Les listes sont automatiquement remplies à partir des matériels <b>réellement enregistrés</b> pour chaque sac dans APC66. Les quantités attendues et les pochettes sont reprises sans modifier les données.</p>
+ <div class="actions"><button id="refresh" type="button" class="secondary">Actualiser les inventaires</button><button id="printSelected" type="button" disabled>Imprimer la fiche sélectionnée</button><button id="printAll" class="secondary" type="button" disabled>Imprimer toutes les fiches renseignées</button></div>
+ <div class="notice"><b>Mode d'emploi :</b> connectez-vous d'abord sur APC66 avec votre compte administrateur. Sélectionnez un sac, puis utilisez « Imprimer » ou « Enregistrer en PDF » dans la fenêtre d'impression. Un sac sans articles enregistrés est signalé, sans fiche vierge créée automatiquement.</div>
+ <div id="status" class="status" role="status" aria-live="polite">Connexion aux inventaires…</div>
+ <div id="bagCards" class="cards"></div>
+</section>
+<main id="paperHost"></main>
+<script>
+'use strict';
+// La clé est une clé publique Supabase, identique à celle du site APC66.
+const SUPABASE_URL='https://deevoohyuvgwixniieje.supabase.co';
+const SUPABASE_PUBLIC_KEY='sb_publishable_Vl8ujkL0YpK4l7u-9hdFeQ_bQhWWX6f';
+const POUCHES=[
+ {key:'SOIN',title:'POCHETTE VIOLETTE — SOIN',color:'#7855a7'},
+ {key:'BILAN',title:'POCHETTE BLEUE — BILAN',color:'#2976b4'},
+ {key:'EPI',title:'POCHETTE JAUNE — EPI',color:'#b79821'},
+ {key:'TRAUMA',title:'POCHETTE VERTE — TRAUMA',color:'#2d8a65'},
+ {key:'HÉMORRAGIE',title:'POCHETTE ROUGE — HÉMORRAGIE',color:'#ad4545'},
+ {key:'GRANDE POCHE',title:'GRANDE POCHE',color:'#56718c'},
+ {key:'POCHE DU HAUT',title:'POCHE DU HAUT',color:'#56718c'},
+ {key:'POCHE DE DROITE',title:'POCHE DE DROITE',color:'#56718c'},
+ {key:'POCHE DE GAUCHE',title:'POCHE DE GAUCHE',color:'#56718c'},
+ {key:'POCHE FRONTALE',title:'POCHE FRONTALE — DOCUMENTS',color:'#56718c'}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bagSort=(a,b)=>String(a.name||'').localeCompare(String(b.name||''),'fr',{numeric:true});
+let db=null, bags=[],items=[],selected='';
+function status(s,isError=false){$('status').textContent=s;$('status').classList.toggle('error',isError)}
+function groupItems(rows){
+ const map=new Map();for(const p of POUCHES)map.set(p.key,[]);
+ const other=[];
+ for(const row of rows){const key=String(row.pouch||'').trim().toUpperCase();if(map.has(key))map.get(key).push(row);else other.push(row)}
+ const grouped=POUCHES.filter(p=>map.get(p.key).length).map(p=>({...p,rows:map.get(p.key).sort((a,b)=>String(a.name).localeCompare(String(b.name),'fr'))}));
+ if(other.length)grouped.push({key:'OTHER',title:'MATÉRIEL À CLASSER',color:'#718298',rows:other.sort((a,b)=>String(a.name).localeCompare(String(b.name),'fr'))});
+ return grouped;
+}
+function bagSheet(bag,rows){
+ const groups=groupItems(rows);let num=0;
+ const tr=groups.map(g=>`<tr class="group" style="--group-color:${g.color}"><td colspan="10">${esc(g.title)} · ${g.rows.length} référence${g.rows.length>1?'s':''}</td></tr>`+g.rows.map(r=>{
+  const expected=Number(r.expected_qty)||0;num++;
+  return `<tr class="item"><td class="num">${String(num).padStart(2,'0')}</td><td class="name">${esc(r.name)}</td><td class="center"><b>${expected}</b></td><td class="center"><span class="emptybox"></span></td><td class="center"><span class="emptybox"></span></td><td class="center"><span class="emptybox"></span></td><td class="center"><span class="emptybox"></span></td><td></td><td class="center"><span class="emptybox"></span></td><td></td></tr>`;
+ }).join('')).join('');
+ const label=bag.vehicle_name?'Affecté à '+bag.vehicle_name:(bag.location||'Local APC66');
+ return `<article class="paper-bag" data-bag-id="${esc(bag.id)}">
+  <div class="print-header"><div class="identity"><img src="./icon-192.png" alt="Protection Civile"/><div><div class="org">PROTECTION CIVILE · PYRÉNÉES-ORIENTALES · LOGISTIQUE</div><h2>Fiche de contrôle inventaire</h2><small>SAC DE SECOURS · DOCUMENT INTERNE</small></div></div><div class="tag"><b>${esc(bag.name)}</b><div>${esc(label)}</div><div>${rows.length} références contrôlables</div></div></div>
+  <div class="section-info"><div class="info-cell"><span>Sac / identification</span><strong>${esc(bag.name)}</strong></div><div class="info-cell"><span>Date du contrôle</span><strong>____ / ____ / ______</strong></div><div class="info-cell"><span>Nom du secouriste</span><strong>________________________________</strong></div><div class="info-cell"><span>DPS / Dispositif</span><strong>________________________________</strong></div></div>
+  <div class="kind"><span>TYPE DE CONTRÔLE : &nbsp; □ Avant DPS &nbsp;&nbsp; □ Après DPS &nbsp;&nbsp; □ Mensuel</span><span>Contrôler chaque référence et cocher la case correspondante.</span></div>
+  <div class="instructions"><b>CONSIGNES</b> · OK = conforme · M = manquant · D = défectueux · P = périmé. Cocher « Rempl. » en plus si remplacement effectué. Indiquer les quantités réelles et observations si nécessaire.</div>
+  <table class="inventory"><colgroup><col style="width:4%"><col style="width:29%"><col style="width:6%"><col style="width:4%"><col style="width:4%"><col style="width:4%"><col style="width:4%"><col style="width:7%"><col style="width:6%"><col style="width:32%"></colgroup>
+  <thead><tr><th>N°</th><th>MATÉRIEL / RÉFÉRENCE</th><th>QTÉ ATT.</th><th>OK</th><th>M</th><th>D</th><th>P</th><th>QTÉ RÉELLE</th><th>REMPL.</th><th>OBSERVATIONS / QUANTITÉS</th></tr></thead><tbody>${tr||'<tr><td class="no-data" colspan="10">Aucun matériel enregistré pour ce sac.</td></tr>'}</tbody></table>
+  <div class="remarks"><div><strong>Observations générales / matériels remplacés</strong><p>_____________________________________________________________________________________</p><p>_____________________________________________________________________________________</p></div><div><strong>Contrôle effectué par</strong><p>Nom / signature :</p><p>________________________</p></div><div><strong>Transmission responsable matériel</strong><p>Date / visa :</p><p>________________________</p></div></div>
+  <div class="paper-foot"><span>APC66 · Fiche générée depuis l'inventaire enregistré · ${esc(new Date().toLocaleDateString('fr-FR'))}</span><b>Défaut critique : avertir immédiatement un responsable, sans attendre la collecte mensuelle.</b></div>
+ </article>`;
+}
+function cards(){
+ $('bagCards').innerHTML=bags.map(b=>{const n=items.filter(x=>x.bag_id===b.id).length;return `<button type="button" class="bag-card ${selected===b.id?'selected':''} ${!n?'missing':''}" data-id="${esc(b.id)}"><strong>${esc(b.name)}</strong><span>${n?`${n} référence${n>1?'s':''} enregistrée${n>1?'s':''}`:'Inventaire vide dans Supabase — impression indisponible'}</span></button>`}).join('');
+ $('bagCards').querySelectorAll('[data-id]').forEach(btn=>btn.onclick=()=>{selected=btn.dataset.id;render();});
+}
+function render(){
+ const valid=bags.filter(b=>items.some(i=>i.bag_id===b.id));
+ cards();
+ $('paperHost').innerHTML=valid.map(b=>bagSheet(b,items.filter(i=>i.bag_id===b.id))).join('');
+ for(const el of $('paperHost').querySelectorAll('.paper-bag'))el.classList.toggle('print-hidden',el.dataset.bagId!==selected);
+ $('printSelected').disabled=!items.some(x=>x.bag_id===selected);
+ $('printAll').disabled=!valid.length;
+ const chosen=bags.find(b=>b.id===selected);document.title='APC66 — Fiche inventaire '+(chosen?.name||'sacs');
+}
+async function load(){
+ $('printSelected').disabled=true;$('printAll').disabled=true;status('Lecture des sacs et de leur matériel…');
+ try{
+  if(!window.supabase?.createClient)throw Error('La bibliothèque Supabase ne s’est pas chargée. Vérifie la connexion Internet.');
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  const {data:auth,error:authError}=await db.auth.getUser();
+  if(authError||!auth?.user)throw Error('Connecte-toi d’abord sur la page principale APC66 avec ton compte administrateur, puis reviens ici.');
+  const {data:profile,error:roleError}=await db.from('profiles').select('role').eq('id',auth.user.id).single();
+  if(roleError||profile?.role!=='admin')throw Error('Impression réservée au compte administrateur APC66.');
+  const [b,i]=await Promise.all([
+   db.from('apc_bags').select('id,name,bag_type,location,vehicle_id').order('name'),
+   db.from('apc_bag_items').select('id,bag_id,name,pouch,expected_qty').limit(3000)
+  ]);
+  if(b.error)throw Error('Impossible de lire la liste des sacs : '+b.error.message);
+  if(i.error)throw Error('Impossible de lire le matériel des sacs : '+i.error.message);
+  bags=(b.data||[]).sort(bagSort);items=i.data||[];
+  if(!bags.length)throw Error('Aucun sac enregistré dans APC66.');
+  selected=items.some(x=>x.bag_id===selected)?selected:bags.find(b=>items.some(x=>x.bag_id===b.id))?.id||bags[0].id;
+  render();
+  const empty=bags.filter(b=>!items.some(i=>i.bag_id===b.id)).map(b=>b.name);
+  status(`${bags.length} sac(s) trouvé(s) · ${items.length} référence(s) enregistrée(s).${empty.length?'\nInventaire vide pour : '+empty.join(', ')+'. Vérifier leur dotation dans APC66.':''}`);
+ }catch(err){status(err.message,true);$('paperHost').innerHTML='';$('bagCards').innerHTML=''}
+}
+$('refresh').onclick=load;
+$('printSelected').onclick=()=>{document.body.classList.remove('printing-all');for(const el of $('paperHost').querySelectorAll('.paper-bag'))el.classList.toggle('print-hidden',el.dataset.bagId!==selected);window.print()};
+$('printAll').onclick=()=>{document.body.classList.add('printing-all');for(const el of $('paperHost').querySelectorAll('.paper-bag'))el.classList.remove('print-hidden');window.print()};
+window.addEventListener('afterprint',()=>{document.body.classList.remove('printing-all');for(const el of $('paperHost').querySelectorAll('.paper-bag'))el.classList.toggle('print-hidden',el.dataset.bagId!==selected)});
+window.addEventListener('DOMContentLoaded',load);
+</script>
+</body>
+</html>
